@@ -1,0 +1,268 @@
+# sources.yaml — 30 مصدر كامل لتحليل USD
+# كل مصدر له: url, type, frequency, weight, indicator
+
+sources:
+
+  # ════════════════════════════════════════
+  # 1. MONETARY POLICY — تأثير 10/10
+  # ════════════════════════════════════════
+
+  fed_fomc_calendar:
+    url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    type: "cb_statement"
+    frequency: "8x_year"
+    weight: 10
+    indicator: "FOMC_RATE_DECISION"
+    description: "Fed rate decision + statement tone"
+
+  fed_minutes:
+    url: "https://www.federalreserve.gov/monetarypolicy/fomcminutes.htm"
+    type: "cb_statement"
+    frequency: "8x_year"
+    weight: 10
+    indicator: "FED_MINUTES_TONE"
+    description: "Full FOMC minutes — hawkish/dovish analysis"
+
+  fed_speeches:
+    url: "https://www.federalreserve.gov/newsevents/speeches.htm"
+    type: "cb_statement"
+    frequency: "weekly"
+    weight: 9
+    indicator: "FED_CHAIR_TONE"
+    description: "Powell + Fed governors speeches"
+
+  cme_fedwatch:
+    url: "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
+    type: "market_expectation"
+    frequency: "daily"
+    weight: 9
+    indicator: "RATE_CUT_PROBABILITY"
+    description: "Market-implied Fed rate path probability"
+
+  fed_balance_sheet:
+    url: "https://fred.stlouisfed.org/series/WALCL"
+    type: "macro"
+    frequency: "weekly"
+    weight: 8
+    indicator: "FED_BALANCE_SHEET"
+    description: "Fed total assets — QT/QE signal"
+
+  yield_curve_2y10y:
+    url: "https://fred.stlouisfed.org/series/T10Y2Y"
+    type: "macro"
+    frequency: "daily"
+    weight: 9
+    indicator: "YIELD_CURVE_SPREAD"
+    description: "10Y minus 2Y Treasury — recession signal"
+
+  # ════════════════════════════════════════
+  # 2. INFLATION — تأثير 9/10
+  # ════════════════════════════════════════
+
+  fred_cpi:
+    url: "https://fred.stlouisfed.org/series/CPIAUCSL"
+    type: "macro"
+    frequency: "monthly"
+    weight: 9
+    indicator: "CPI_YOY"
+    description: "Consumer Price Index — headline inflation"
+
+  fred_core_pce:
+    url: "https://fred.stlouisfed.org/series/PCEPILFE"
+    type: "macro"
+    frequency: "monthly"
+    weight: 10
+    indicator: "CORE_PCE"
+    description: "Core PCE — Fed's preferred inflation gauge"
+
+  fred_ppi:
+    url: "https://fred.stlouisfed.org/series/PPIACO"
+    type: "macro"
+    frequency: "monthly"
+    weight: 7
+    indicator: "PPI"
+    description: "Producer Price Index — leading inflation signal"
+
+  fred_breakeven_5y:
+    url: "https://fred.stlouisfed.org/series/T5YIE"
+    type: "macro"
+    frequency: "daily"
+    weight: 8
+    indicator: "BREAKEVEN_5Y"
+    description: "5-year inflation expectations from TIPS"
+
+  fred_import_prices:
+    url: "https://fred.stlouisfed.org/series/IR"
+    type: "macro"
+    frequency: "monthly"
+    weight: 6
+    indicator: "IMPORT_PRICES"
+    description: "Import price index — external inflation pressure"
+
+  # ════════════════════════════════════════
+  # 3. GROWTH — تأثير 8/10
+  # ════════════════════════════════════════
+
+  fred_gdp:
+    url: "https://fred.stlouisfed.org/series/GDP"
+    type: "macro"
+    frequency: "quarterly"
+    weight: 8
+    indicator: "GDP_GROWTH"
+    description: "US GDP quarterly growth rate"
+
+  fred_nfp:
+    url: "https://fred.stlouisfed.org/series/PAYEMS"
+    type: "macro"
+    frequency: "monthly"
+    weight: 9
+    indicator: "NFP_JOBS"
+    description: "Non-Farm Payrolls — key labor market gauge"
+
+  fred_unemployment:
+    url: "https://fred.stlouisfed.org/series/UNRATE"
+    type: "macro"
+    frequency: "monthly"
+    weight: 8
+    indicator: "UNEMPLOYMENT_RATE"
+    description: "US unemployment rate"
+
+  ism_manufacturing:
+    url: "https://fred.stlouisfed.org/series/MANEMP"
+    type: "macro"
+    frequency: "monthly"
+    weight: 7
+    indicator: "ISM_MANUFACTURING"
+    description: "ISM Manufacturing PMI — expansion above 50"
+
+  ism_services:
+    url: "https://fred.stlouisfed.org/series/NMFCI"
+    type: "macro"
+    frequency: "monthly"
+    weight: 7
+    indicator: "ISM_SERVICES"
+    description: "ISM Services PMI — 70% of US economy"
+
+  fred_retail_sales:
+    url: "https://fred.stlouisfed.org/series/RSAFS"
+    type: "macro"
+    frequency: "monthly"
+    weight: 7
+    indicator: "RETAIL_SALES"
+    description: "Retail sales — consumer spending strength"
+
+  fred_housing_starts:
+    url: "https://fred.stlouisfed.org/series/HOUST"
+    type: "macro"
+    frequency: "monthly"
+    weight: 5
+    indicator: "HOUSING_STARTS"
+    description: "Housing starts — economic leading indicator"
+
+  # ════════════════════════════════════════
+  # 4. LIQUIDITY — تأثير 7/10
+  # ════════════════════════════════════════
+
+  fred_m2:
+    url: "https://fred.stlouisfed.org/series/M2SL"
+    type: "macro"
+    frequency: "weekly"
+    weight: 7
+    indicator: "M2_MONEY_SUPPLY"
+    description: "M2 money supply — dollar liquidity"
+
+  fred_rrp:
+    url: "https://fred.stlouisfed.org/series/RRPONTSYD"
+    type: "macro"
+    frequency: "daily"
+    weight: 7
+    indicator: "OVERNIGHT_RRP"
+    description: "Overnight Reverse Repo — excess liquidity signal"
+
+  fred_credit_spreads:
+    url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    type: "macro"
+    frequency: "daily"
+    weight: 7
+    indicator: "HY_CREDIT_SPREAD"
+    description: "High yield spread — risk-on/off signal"
+
+  # ════════════════════════════════════════
+  # 5. RISK SENTIMENT — تأثير 7/10
+  # ════════════════════════════════════════
+
+  fred_vix:
+    url: "https://fred.stlouisfed.org/series/VIXCLS"
+    type: "macro"
+    frequency: "daily"
+    weight: 8
+    indicator: "VIX"
+    description: "VIX fear index — risk-off = USD bullish"
+
+  fred_gold:
+    url: "https://fred.stlouisfed.org/series/GOLDAMGBD228NLBM"
+    type: "market"
+    frequency: "daily"
+    weight: 7
+    indicator: "GOLD_PRICE"
+    description: "Gold price — inverse USD signal"
+
+  fred_oil_wti:
+    url: "https://fred.stlouisfed.org/series/DCOILWTICO"
+    type: "market"
+    frequency: "daily"
+    weight: 6
+    indicator: "OIL_WTI"
+    description: "WTI crude — petrodollar flow indicator"
+
+  fred_10y_treasury:
+    url: "https://fred.stlouisfed.org/series/DGS10"
+    type: "macro"
+    frequency: "daily"
+    weight: 9
+    indicator: "US_10Y_YIELD"
+    description: "10Y Treasury yield — USD magnet"
+
+  # ════════════════════════════════════════
+  # 6. GLOBAL CENTRAL BANKS — تأثير 8/10
+  # ════════════════════════════════════════
+
+  ecb_decisions:
+    url: "https://www.ecb.europa.eu/press/pr/date/html/index.en.html"
+    type: "cb_statement"
+    frequency: "8x_year"
+    weight: 8
+    indicator: "ECB_RATE"
+    description: "ECB rate decision — EUR/USD primary driver"
+
+  boj_decisions:
+    url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    type: "cb_statement"
+    frequency: "8x_year"
+    weight: 8
+    indicator: "BOJ_RATE"
+    description: "BOJ policy — USD/JPY carry trade driver"
+
+  boe_decisions:
+    url: "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
+    type: "cb_statement"
+    frequency: "8x_year"
+    weight: 7
+    indicator: "BOE_RATE"
+    description: "BOE rate — GBP/USD driver"
+
+  bis_fx_reserves:
+    url: "https://www.bis.org/statistics/rpfx22_fx.htm"
+    type: "macro"
+    frequency: "quarterly"
+    weight: 6
+    indicator: "GLOBAL_FX_RESERVES"
+    description: "Global FX reserves — USD demand from CBs"
+
+  imf_world_outlook:
+    url: "https://www.imf.org/en/Publications/WEO"
+    type: "report"
+    frequency: "quarterly"
+    weight: 6
+    indicator: "GLOBAL_GROWTH_OUTLOOK"
+    description: "IMF World Economic Outlook — global risk"

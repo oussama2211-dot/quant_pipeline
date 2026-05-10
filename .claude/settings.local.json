@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gemini -p \"hello\")",
+      "Bash(pdftotext \"books/Demystifying_Global_Macroeconomics_John_E_Marthinsen.pdf\" -)",
+      "Bash(gemini -p \"Summarize this book and extract key trading insights\")"
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "indicator": "FED_FUNDS_RATE",
+    "value": 3.64,
+    "date": "2026-03-12",
+    "source": "FRED",
+    "importance": 5,
+    "trend": "up",
+    "category": "Interest Rates"
+  },
+  {
+    "indicator": "US_GDP_GROWTH",
+    "value": 2.1,
+    "date": "2026-02-28",
+    "source": "BEA",
+    "importance": 5,
+    "trend": "neutral",
+    "category": "Growth"
+  },
+  {
+    "indicator": "CPI_INFLATION_YOY",
+    "value": 2.8,
+    "date": "2026-03-10",
+    "source": "BLS",
+    "importance": 5,
+    "trend": "down",
+    "category": "Inflation"
+  },
+  {
+    "indicator": "UNEMPLOYMENT_RATE",
+    "value": 4.1,
+    "date": "2026-03-05",
+    "source": "BLS",
+    "importance": 4,
+    "trend": "up",
+    "category": "Employment"
+  },
+  {
+    "indicator": "SP500_INDEX",
+    "value": 5842.50,
+    "date": "2026-03-14",
+    "source": "Yahoo Finance",
+    "importance": 4,
+    "trend": "up",
+    "category": "Equities"
+  },
+  {
+    "indicator": "VIX_INDEX",
+    "value": 14.2,
+    "date": "2026-03-14",
+    "source": "CBOE",
+    "importance": 3,
+    "trend": "down",
+    "category": "Volatility"
+  },
+  {
+    "indicator": "10Y_TREASURY_YIELD",
+    "value": 3.95,
+    "date": "2026-03-14",
+    "source": "Treasury",
+    "importance": 5,
+    "trend": "neutral",
+    "category": "Bonds"
+  },
+  {
+    "indicator": "USD_INDEX_DXY",
+    "value": 102.4,
+    "date": "2026-03-14",
+    "source": "ICE",
+    "importance": 4,
+    "trend": "up",
+    "category": "Currencies"
+  },
+  {
+    "indicator": "CRUDE_OIL_WTI",
+    "value": 76.5,
+    "date": "2026-03-13",
+    "source": "NYMEX",
+    "importance": 3,
+    "trend": "down",
+    "category": "Commodities"
+  },
+  {
+    "indicator": "GOLD_PRICE",
+    "value": 2150.0,
+    "date": "2026-03-13",
+    "source": "COMEX",
+    "importance": 3,
+    "trend": "up",
+    "category": "Commodities"
+  },
+  {
+    "indicator": "EUR_USD",
+    "value": 1.08,
+    "date": "2026-03-14",
+    "source": "Forex",
+    "importance": 4,
+    "trend": "down",
+    "category": "Currencies"
+  },
+  {
+    "indicator": "NONFARM_PAYROLLS",
+    "value": 185,
+    "date": "2026-03-05",
+    "source": "BLS",
+    "importance": 5,
+    "trend": "neutral",
+    "category": "Employment"
+  },
+  {
+    "indicator": "RETAIL_SALES_MOM",
+    "value": 0.4,
+    "date": "2026-03-11",
+    "source": "Census",
+    "importance": 3,
+    "trend": "up",
+    "category": "Consumption"
+  },
+  {
+    "indicator": "ISM_MANUFACTURING",
+    "value": 49.2,
+    "date": "2026-03-01",
+    "source": "ISM",
+    "importance": 4,
+    "trend": "up",
+    "category": "Business Sentiment"
+  },
+  {
+    "indicator": "CONSUMER_CONFIDENCE",
+    "value": 104.5,
+    "date": "2026-02-25",
+    "source": "Conference Board",
+    "importance": 3,
+    "trend": "down",
+    "category": "Sentiment"
+  }
+]

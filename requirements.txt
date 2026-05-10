@@ -1,0 +1,11 @@
+crawl4ai>=0.8.0
+google-genai
+duckdb
+pandas
+numpy
+pyyaml
+schedule
+python-dotenv
+pydantic
+playwright
+pyarrow

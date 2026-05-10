@@ -1,0 +1,108 @@
+
+# ╔══════════════════════════════════════════════════════╗
+# ║         USDBASE — Production Stack                  ║
+# ║  Ollama · Pipeline · Dashboard · Redis · Scheduler  ║
+# ╚══════════════════════════════════════════════════════╝
+
+services:
+
+  # ── Ollama (GPU) ─────────────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: usdbase_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - usdbase_net
+
+  # ── Redis (cache + pub/sub للـ real-time) ───────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: usdbase_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - usdbase_net
+
+  # ── Pipeline (main worker) ───────────────────────────────────────────────────
+  pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: usdbase_pipeline
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - REDIS_URL=redis://redis:6379
+      - FRED_API_KEY=${FRED_API_KEY}
+      - ALPHA_VANTAGE_KEY=${ALPHA_VANTAGE_KEY}
+      - NEWS_API_KEY=${NEWS_API_KEY}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ../dataset:/app/dataset
+      - ../reports:/app/reports
+      - ../knowledge:/app/knowledge
+      - ../books:/app/books
+      - ../logs:/app/logs
+    command: python scheduler.py
+    networks:
+      - usdbase_net
+
+  # ── Dashboard (FastAPI + WebSocket) ─────────────────────────────────────────
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: usdbase_dashboard
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - pipeline
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../reports:/app/reports
+      - ../dataset:/app/dataset
+    command: python dashboard/server.py
+    networks:
+      - usdbase_net
+
+volumes:
+  ollama_data:
+  redis_data:
+
+networks:
+  usdbase_net:
+    driver: bridge
